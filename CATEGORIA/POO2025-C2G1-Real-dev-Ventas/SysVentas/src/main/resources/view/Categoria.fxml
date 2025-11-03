@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="pe.edu.upeu.sysventas.controller.ClientesController"
+            prefWidth="800" prefHeight="600"
+            style="-fx-background-color: linear-gradient(to bottom right, #283c86, #45a247);">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Button fx:id="btnVolver" text="← Volver" onAction="#volverAccion"
+                    style="-fx-background-color: #ffffff; -fx-text-fill: #283c86; -fx-font-weight: bold; -fx-background-radius: 5;">
+                <graphic>
+                    <ImageView fitHeight="20" fitWidth="20">
+                        <image>
+                            <Image url="@img/back-icon.png"/>
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
+
+            <Label text="Gestión de Clientes"
+                   style="-fx-font-size: 22px; -fx-text-fill: white; -fx-font-weight: bold;" HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+
+    <!-- Center: Form + Table -->
+    <center>
+        <VBox spacing="15" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Formulario de Cliente -->
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="20"/>
+                    <ColumnConstraints percentWidth="30"/>
+                </columnConstraints>
+
+                <Label text="Nombre:"/>
+                <TextField fx:id="nombreField" promptText="Nombre"/>
+
+                <Label text="Apellidos:" GridPane.rowIndex="1"/>
+                <TextField fx:id="apellidosField" promptText="Apellidos" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Dirección:" GridPane.rowIndex="2"/>
+                <TextField fx:id="direccionField" promptText="Dirección" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="DNI:" GridPane.rowIndex="3"/>
+                <TextField fx:id="dniField" promptText="DNI" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Número:" GridPane.rowIndex="4"/>
+                <TextField fx:id="telefonoField" promptText="Número de teléfono" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Botones de acción -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Nuevo" onAction="#nuevoAccion"
+                        style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                <Button text="Guardar" onAction="#guardarAccion"
+                        style="-fx-background-color: #45a247; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+                <Button text="Eliminar" onAction="#eliminarAccion"
+                        style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+            </HBox>
+
+            <!-- Tabla de Clientes -->
+            <TableView fx:id="tablaClientes" prefWidth="700" prefHeight="300"
+                       style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-background-color: white;">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                    <TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="150"/>
+                    <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="150"/>
+                    <TableColumn fx:id="colDni" text="DNI" prefWidth="100"/>
+                    <TableColumn fx:id="colTelefono" text="Número" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
